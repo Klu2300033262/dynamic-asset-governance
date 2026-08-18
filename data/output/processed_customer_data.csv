@@ -1,0 +1,4 @@
+customer_id,name,age,status
+1,John,25,processed
+2,Alice,30,processed
+3,Bob,28,processed

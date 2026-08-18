@@ -1,0 +1,22 @@
+version: '3.8'
+
+services:
+  airflow:
+    image: apache/airflow:2.7.2-python3.10
+    environment:
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - AIRFLOW__CORE__EXECUTOR=SequentialExecutor
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=sqlite:////opt/airflow/airflow.db
+      - AIRFLOW_WWW_USER_USERNAME=admin
+      - AIRFLOW_WWW_USER_PASSWORD=admin
+      - AIRFLOW_WWW_USER_FIRSTNAME=Admin
+      - AIRFLOW_WWW_USER_LASTNAME=User
+      - AIRFLOW_WWW_USER_EMAIL=admin@example.com
+      - AIRFLOW_WWW_USER_ROLE=Admin
+    ports:
+      - "8085:8080"
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags
+      - ./airflow/logs:/opt/airflow/logs
+      - ./data:/opt/airflow/data
+    command: standalone

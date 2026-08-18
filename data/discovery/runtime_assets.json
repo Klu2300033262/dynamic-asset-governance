@@ -1,0 +1,118 @@
+[
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "manual__2026-08-18T02:46:47+00:00",
+        "assets": [
+            {
+                "asset_name": "customer_data.csv",
+                "asset_path": "data/input/customer_data.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "manual__2026-08-18T02:46:47+00:00",
+                "execution_timestamp": "2026-08-18T02:46:47+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_customer_data.csv",
+                "asset_path": "data/output/processed_customer_data.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "manual__2026-08-18T02:46:47+00:00",
+                "execution_timestamp": "2026-08-18T02:46:47+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "manual__2026-08-18T02:47:00+00:00",
+        "assets": [
+            {
+                "asset_name": "customer_data.csv",
+                "asset_path": "data/input/customer_data.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "manual__2026-08-18T02:47:00+00:00",
+                "execution_timestamp": "2026-08-18T02:47:00+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_customer_data.csv",
+                "asset_path": "data/output/processed_customer_data.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "manual__2026-08-18T02:47:00+00:00",
+                "execution_timestamp": "2026-08-18T02:47:00+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "manual__2026-08-18T02:48:47+00:00",
+        "assets": [
+            {
+                "asset_name": "customer_data.csv",
+                "asset_path": "data/input/customer_data.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "manual__2026-08-18T02:48:47+00:00",
+                "execution_timestamp": "2026-08-18T02:48:47+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_customer_data.csv",
+                "asset_path": "data/output/processed_customer_data.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "manual__2026-08-18T02:48:47+00:00",
+                "execution_timestamp": "2026-08-18T02:48:47+00:00",
+                "runtime_status": "failed",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "manual__2026-08-18T03:01:57+00:00",
+        "assets": [
+            {
+                "asset_name": "customer_data.csv",
+                "asset_path": "data/input/customer_data.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "manual__2026-08-18T03:01:57+00:00",
+                "execution_timestamp": "2026-08-18T03:01:57+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_customer_data.csv",
+                "asset_path": "data/output/processed_customer_data.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "manual__2026-08-18T03:01:57+00:00",
+                "execution_timestamp": "2026-08-18T03:01:57+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    }
+]

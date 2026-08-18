@@ -1,0 +1,24 @@
+{
+    "dag_id": "dynamic_asset_demo_pipeline",
+    "dag_run_id": "manual__2026-08-18T02:47:00+00:00",
+    "reconciliation_timestamp": "2026-08-18T03:01:45.482053Z",
+    "overall_status": "CONSISTENT",
+    "assets": [
+        {
+            "asset_name": "customer_data.csv",
+            "asset_path": "data/input/customer_data.csv",
+            "source_task": "generate_data",
+            "expected": true,
+            "runtime_status": "produced",
+            "reconciliation_status": "CONSISTENT"
+        },
+        {
+            "asset_name": "processed_customer_data.csv",
+            "asset_path": "data/output/processed_customer_data.csv",
+            "source_task": "process_data",
+            "expected": true,
+            "runtime_status": "produced",
+            "reconciliation_status": "CONSISTENT"
+        }
+    ]
+}

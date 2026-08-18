@@ -1,0 +1,24 @@
+{
+    "dag_id": "dynamic_asset_demo_pipeline",
+    "discovery_type": "static",
+    "assets": [
+        {
+            "asset_name": "customer_data.csv",
+            "asset_path": "data/input/customer_data.csv",
+            "asset_type": "csv",
+            "source_dag": "dynamic_asset_demo_pipeline",
+            "source_task": "generate_data",
+            "discovery_type": "static",
+            "discovery_timestamp": "2026-08-18T02:50:50.175407Z"
+        },
+        {
+            "asset_name": "processed_customer_data.csv",
+            "asset_path": "data/output/processed_customer_data.csv",
+            "asset_type": "csv",
+            "source_dag": "dynamic_asset_demo_pipeline",
+            "source_task": "process_data",
+            "discovery_type": "static",
+            "discovery_timestamp": "2026-08-18T02:50:50.175407Z"
+        }
+    ]
+}
