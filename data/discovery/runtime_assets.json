@@ -1179,5 +1179,34 @@
                 "discovery_type": "runtime"
             }
         ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "audit_workflow_d_01",
+        "assets": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "audit_workflow_d_01",
+                "execution_timestamp": "2026-11-27T17:49:23+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "audit_workflow_d_01",
+                "execution_timestamp": "2026-11-27T17:49:23+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
     }
 ]
