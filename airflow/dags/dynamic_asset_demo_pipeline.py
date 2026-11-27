@@ -15,21 +15,14 @@ default_args = {
     'retry_delay': timedelta(minutes=1),
 }
 
-INPUT_FILE = '/opt/airflow/data/input/customer_data.csv'
-OUTPUT_FILE = '/opt/airflow/data/output/processed_customer_data.csv'
+INPUT_FILE = '/opt/airflow/data/input/iris.csv'
+OUTPUT_FILE = '/opt/airflow/data/output/processed_iris.csv'
 
 def generate_data_func():
     os.makedirs(os.path.dirname(INPUT_FILE), exist_ok=True)
     if not os.path.exists(INPUT_FILE):
-        logging.info(f"Creating input file at {INPUT_FILE}")
-        with open(INPUT_FILE, 'w', newline='', encoding='utf-8') as f:
-            writer = csv.writer(f)
-            writer.writerow(['customer_id', 'name', 'age'])
-            writer.writerows([
-                ['1', 'John', '25'],
-                ['2', 'Alice', '30'],
-                ['3', 'Bob', '28']
-            ])
+        logging.error(f"Input file NOT FOUND at {INPUT_FILE}")
+        raise FileNotFoundError(f"{INPUT_FILE} is missing")
     else:
         logging.info(f"Input file already exists at {INPUT_FILE}")
 
@@ -44,13 +37,15 @@ def process_data_func():
     processed_rows = []
     with open(INPUT_FILE, 'r', newline='', encoding='utf-8') as f:
         reader = csv.DictReader(f)
+        fieldnames = reader.fieldnames
         for row in reader:
             # Simple transformation: Add status column
             row['status'] = 'processed'
             processed_rows.append(row)
             
     with open(OUTPUT_FILE, 'w', newline='', encoding='utf-8') as f:
-        writer = csv.DictWriter(f, fieldnames=['customer_id', 'name', 'age', 'status'])
+        out_fieldnames = fieldnames + ['status'] if fieldnames else ['status']
+        writer = csv.DictWriter(f, fieldnames=out_fieldnames)
         writer.writeheader()
         writer.writerows(processed_rows)
     logging.info(f"Processed data written to {OUTPUT_FILE}")
@@ -87,7 +82,7 @@ def validate_output_func():
     with open(OUTPUT_FILE, 'r', newline='', encoding='utf-8') as f:
         reader = csv.DictReader(f)
         fieldnames = reader.fieldnames
-        expected_fields = ['customer_id', 'name', 'age', 'status']
+        expected_fields = ['status']
         for field in expected_fields:
             if field not in fieldnames:
                 raise ValueError(f"Validation Failed: Expected column '{field}' not found in output file.")
@@ -116,8 +111,8 @@ with DAG(
     )
     generate_data.static_assets = [
         {
-            "asset_name": "customer_data.csv",
-            "asset_path": "data/input/customer_data.csv",
+            "asset_name": "iris.csv",
+            "asset_path": "data/input/iris.csv",
             "asset_type": "csv"
         }
     ]
@@ -130,8 +125,8 @@ with DAG(
     )
     process_data.static_assets = [
         {
-            "asset_name": "processed_customer_data.csv",
-            "asset_path": "data/output/processed_customer_data.csv",
+            "asset_name": "processed_iris.csv",
+            "asset_path": "data/output/processed_iris.csv",
             "asset_type": "csv"
         }
     ]

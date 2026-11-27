@@ -9,11 +9,17 @@ def get_data_dir():
         base_data_dir = './data'
     return base_data_dir
 
-def load_static_assets(filepath):
+def load_static_assets(filepath, dag_id=None):
     if not os.path.exists(filepath):
         raise FileNotFoundError(f"Static assets file not found at {filepath}")
     with open(filepath, 'r', encoding='utf-8') as f:
         data = json.load(f)
+        if dag_id and 'dags' in data:
+            if dag_id not in data['dags']:
+                raise ValueError(f"No static assets recorded for DAG '{dag_id}'")
+            return data['dags'][dag_id]
+        if dag_id and data.get('dag_id') != dag_id:
+            raise ValueError(f"No static assets recorded for DAG '{dag_id}'")
         return data.get('assets', [])
 
 def load_runtime_events(filepath):
@@ -36,23 +42,16 @@ def reconcile_assets(static_assets, runtime_events, dag_run_id):
             selected_run = run
             break
 
-    if not selected_run:
-        # If run doesn't exist, we return a special result indicating run not found
-        return {
-            "dag_id": "unknown",
-            "dag_run_id": dag_run_id,
-            "reconciliation_timestamp": datetime.utcnow().isoformat() + "Z",
-            "overall_status": "RUN_NOT_FOUND",
-            "assets": []
-        }
+    dag_id = "dynamic_asset_demo_pipeline"
+    if selected_run:
+        dag_id = selected_run.get('dag_id', dag_id)
 
-    dag_id = selected_run.get('dag_id', 'unknown')
-    
     # Map observed runtime assets by (asset_name, source_task)
     observed_map = {}
-    for asset in selected_run.get('assets', []):
-        key = (asset.get('asset_name'), asset.get('source_task'))
-        observed_map[key] = asset
+    if selected_run:
+        for asset in selected_run.get('assets', []):
+            key = (asset.get('asset_name'), asset.get('source_task'))
+            observed_map[key] = asset
 
     reconciled_assets_list = []
     has_inconsistency = False
@@ -76,7 +75,7 @@ def reconcile_assets(static_assets, runtime_events, dag_run_id):
                 reconciliation_status = 'INCONSISTENT'
                 has_inconsistency = True
         else:
-            runtime_status = 'absent'
+            runtime_status = 'no event'
             reconciliation_status = 'MISSING'
             has_inconsistency = True
 
@@ -105,51 +104,21 @@ def save_reconciliation_result(result, filepath):
         json.dump(result, f, indent=4)
 
 def print_reconciliation_report(result):
-    if result.get('overall_status') == 'RUN_NOT_FOUND':
-        print("==================================================")
-        print("ASSET RECONCILIATION REPORT")
-        print("==================================================")
-        print(f"DAG RUN: {result.get('dag_run_id')}")
-        print("\nERROR: DAG RUN NOT FOUND IN RUNTIME EVIDENCE")
-        print("==================================================")
-        return
-
-    print("==================================================")
-    print("ASSET RECONCILIATION REPORT")
-    print("==================================================")
-    print(f"DAG:\n{result.get('dag_id')}\n")
-    print(f"DAG RUN:\n{result.get('dag_run_id')}\n")
-    print("--------------------------------------------------")
-
-    consistent_count = 0
-    failed_count = 0
-    missing_count = 0
-    stale_count = 0  # STALE state is documented as a planned state for a later registry stage.
+    print("ASSET RECONCILIATION")
+    print("====================")
+    print()
+    print("DAG Run:")
+    print(result.get('dag_run_id'))
+    print()
 
     for asset in result.get('assets', []):
-        status = asset.get('reconciliation_status')
-        if status == 'CONSISTENT':
-            consistent_count += 1
-        elif status == 'FAILED':
-            failed_count += 1
-        elif status == 'MISSING':
-            missing_count += 1
-            
-        print(f"Asset: {asset.get('asset_name')}")
-        print(f"Expected: YES")
-        print(f"Runtime: {asset.get('runtime_status').upper()}")
-        print(f"Status: {status}")
+        print(asset.get('asset_name'))
+        print("Expected: YES")
+        print(f"Runtime: {asset.get('runtime_status')}")
+        print(f"Status: {asset.get('reconciliation_status')}")
         print()
 
-    print("--------------------------------------------------")
-    print(f"Overall Status: {result.get('overall_status')}\n")
-    print("Summary:")
-    print(f"Expected Assets: {len(result.get('assets', []))}")
-    print(f"Consistent: {consistent_count}")
-    print(f"Failed: {failed_count}")
-    print(f"Missing: {missing_count}")
-    print(f"Stale: {stale_count} (Not evaluated - registry integration pending)")
-    print("==================================================")
+    print(f"Overall Status: {result.get('overall_status')}")
 
 def main():
     parser = argparse.ArgumentParser(description="Reconcile static expectations against runtime events.")
@@ -162,14 +131,12 @@ def main():
     output_file = os.path.join(data_dir, 'discovery', 'reconciliation_results.json')
 
     try:
-        static_assets = load_static_assets(static_file)
         runtime_events = load_runtime_events(runtime_file)
+        selected = next((run for run in runtime_events if run.get('dag_run_id') == args.run_id), None)
+        static_assets = load_static_assets(static_file, selected.get('dag_id') if selected else None)
         
         result = reconcile_assets(static_assets, runtime_events, args.run_id)
-        
-        if result.get('overall_status') != 'RUN_NOT_FOUND':
-            save_reconciliation_result(result, output_file)
-            
+        save_reconciliation_result(result, output_file)
         print_reconciliation_report(result)
     except Exception as e:
         print(f"Error running reconciliation: {e}")

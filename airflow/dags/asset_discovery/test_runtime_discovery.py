@@ -1,7 +1,8 @@
 import os
 import json
 import unittest
-import shutil
+import tempfile
+from unittest.mock import patch
 from datetime import datetime
 from airflow.models import DagBag, TaskInstance, DagRun
 from airflow.utils.state import State
@@ -15,18 +16,26 @@ class TestRuntimeDiscovery(unittest.TestCase):
         self.dag_id = 'dynamic_asset_demo_pipeline'
         self.dag = self.dagbag.get_dag(self.dag_id)
         
-        self.data_dir = get_data_dir()
+        self.temp_dir = tempfile.TemporaryDirectory()
+        self.addCleanup(self.temp_dir.cleanup)
+        self.data_dir = self.temp_dir.name
+        for target in (
+            'asset_discovery.runtime_discovery.get_data_dir',
+            'asset_discovery.static_discovery.get_data_dir',
+        ):
+            mock = patch(target, return_value=self.data_dir)
+            mock.start()
+            self.addCleanup(mock.stop)
+        for target in (
+            'asset_registry.registry.register_runtime_event',
+            'asset_registry.registry.register_asset',
+            'scheduling.dataset_trigger.process_asset_trigger',
+            'lineage.lineage.register_asset_dependency',
+        ):
+            mock = patch(target)
+            mock.start()
+            self.addCleanup(mock.stop)
         self.runtime_file = os.path.join(self.data_dir, 'discovery', 'runtime_assets.json')
-        self.backup_file = self.runtime_file + '_test_backup'
-        self.file_existed = os.path.exists(self.runtime_file)
-        if self.file_existed:
-            shutil.move(self.runtime_file, self.backup_file)
-
-    def tearDown(self):
-        if os.path.exists(self.runtime_file):
-            os.remove(self.runtime_file)
-        if self.file_existed:
-            shutil.move(self.backup_file, self.runtime_file)
 
     def _create_mock_context(self, task_id, run_id, logical_date):
         task = self.dag.get_task(task_id)
@@ -79,8 +88,8 @@ class TestRuntimeDiscovery(unittest.TestCase):
         
         # TEST 4, 5, 7, 9: Verify asset 1 details
         asset1 = assets[0]
-        self.assertEqual(asset1['asset_name'], 'customer_data.csv')
-        self.assertEqual(asset1['asset_path'], 'data/input/customer_data.csv')
+        self.assertEqual(asset1['asset_name'], 'iris.csv')
+        self.assertEqual(asset1['asset_path'], 'data/input/iris.csv')
         self.assertEqual(asset1['asset_type'], 'csv')
         self.assertEqual(asset1['source_dag'], self.dag_id)
         self.assertEqual(asset1['source_task'], 'generate_data')
@@ -91,7 +100,7 @@ class TestRuntimeDiscovery(unittest.TestCase):
         
         # Verify asset 2 details
         asset2 = assets[1]
-        self.assertEqual(asset2['asset_name'], 'processed_customer_data.csv')
+        self.assertEqual(asset2['asset_name'], 'processed_iris.csv')
         self.assertEqual(asset2['source_task'], 'process_data')
         self.assertEqual(asset2['runtime_status'], 'produced')
 
@@ -108,7 +117,7 @@ class TestRuntimeDiscovery(unittest.TestCase):
             
         run_record = runs[0]
         asset = run_record['assets'][0]
-        self.assertEqual(asset['asset_name'], 'processed_customer_data.csv')
+        self.assertEqual(asset['asset_name'], 'processed_iris.csv')
         self.assertEqual(asset['runtime_status'], 'failed')
 
     def test_multiple_dag_runs_remain_distinguishable(self):

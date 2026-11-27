@@ -50,7 +50,7 @@ def run_demo():
     # Filter the asset out for the selected run
     for run in mock_events:
         if run.get('dag_run_id') == run_id_c:
-            run['assets'] = [a for a in run['assets'] if a['asset_name'] != 'processed_customer_data.csv']
+            run['assets'] = [a for a in run['assets'] if a['asset_name'] != 'processed_iris.csv']
             break
 
     result_c = reconcile_assets(static_assets, mock_events, run_id_c)

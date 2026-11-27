@@ -1,0 +1,4 @@
+**
+!airflow/
+!airflow/Dockerfile.api
+!airflow/api-requirements.txt

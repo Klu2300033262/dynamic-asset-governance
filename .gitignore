@@ -5,5 +5,16 @@ __pycache__/
 .DS_Store
 .env
 .ipynb_checkpoints/
+.vscode/
+airflow.db
 airflow/logs/
-
+data/output/
+/package-lock.json
+data/discovery/runtime_outbox.sqlite3*
+data/discovery/monitoring_outages.sqlite3*
+data/discovery/runtime_outbox.lock
+data/discovery/runtime_assets.json.lock
+data/discovery/static_assets.json.lock
+frontend/node_modules/
+frontend/dist/
+frontend/.env*

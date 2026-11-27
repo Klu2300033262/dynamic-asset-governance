@@ -114,5 +114,1070 @@
                 "discovery_type": "runtime"
             }
         ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "scheduled__2026-09-20T00:00:00+00:00",
+        "assets": [
+            {
+                "asset_name": "customer_data.csv",
+                "asset_path": "data/input/customer_data.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "scheduled__2026-09-20T00:00:00+00:00",
+                "execution_timestamp": "2026-09-20T00:00:00+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_customer_data.csv",
+                "asset_path": "data/output/processed_customer_data.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "scheduled__2026-09-20T00:00:00+00:00",
+                "execution_timestamp": "2026-09-20T00:00:00+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "scheduled__2026-09-20T00:00:00+00:00",
+                "execution_timestamp": "2026-09-20T00:00:00+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "scheduled__2026-09-20T00:00:00+00:00",
+                "execution_timestamp": "2026-09-20T00:00:00+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "manual__2026-09-21T03:58:26.136837+00:00",
+        "assets": [
+            {
+                "asset_name": "customer_data.csv",
+                "asset_path": "data/input/customer_data.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "manual__2026-09-21T03:58:26.136837+00:00",
+                "execution_timestamp": "2026-09-21T03:58:26.136837+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_customer_data.csv",
+                "asset_path": "data/output/processed_customer_data.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "manual__2026-09-21T03:58:26.136837+00:00",
+                "execution_timestamp": "2026-09-21T03:58:26.136837+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "manual__2026-09-21T03:58:42.428226+00:00",
+        "assets": [
+            {
+                "asset_name": "customer_data.csv",
+                "asset_path": "data/input/customer_data.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "manual__2026-09-21T03:58:42.428226+00:00",
+                "execution_timestamp": "2026-09-21T03:58:42.428226+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_customer_data.csv",
+                "asset_path": "data/output/processed_customer_data.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "manual__2026-09-21T03:58:42.428226+00:00",
+                "execution_timestamp": "2026-09-21T03:58:42.428226+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "manual__2026-09-21T17:27:12+00:00",
+        "assets": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "manual__2026-09-21T17:27:12+00:00",
+                "execution_timestamp": "2026-09-21T17:27:12+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "manual__2026-09-21T17:27:12+00:00",
+                "execution_timestamp": "2026-09-21T17:27:12+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "manual__2026-09-21T17:28:49.255110+00:00",
+        "assets": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "manual__2026-09-21T17:28:49.255110+00:00",
+                "execution_timestamp": "2026-09-21T17:28:49.255110+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "manual__2026-09-21T17:28:49.255110+00:00",
+                "execution_timestamp": "2026-09-21T17:28:49.255110+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "scheduled__2026-09-21T00:00:00+00:00",
+        "assets": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "scheduled__2026-09-21T00:00:00+00:00",
+                "execution_timestamp": "2026-09-21T00:00:00+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "scheduled__2026-09-21T00:00:00+00:00",
+                "execution_timestamp": "2026-09-21T00:00:00+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "scheduled__2026-11-25T00:00:00+00:00",
+        "assets": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "scheduled__2026-11-25T00:00:00+00:00",
+                "execution_timestamp": "2026-11-25T00:00:00+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "scheduled__2026-11-25T00:00:00+00:00",
+                "execution_timestamp": "2026-11-25T00:00:00+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "manual__2026-11-25T00:00:00+00:00",
+        "assets": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "manual__2026-11-25T00:00:00+00:00",
+                "execution_timestamp": "2026-11-25T00:00:00+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "manual__2026-11-25T00:00:00+00:00",
+                "execution_timestamp": "2026-11-25T00:00:00+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "manual__2026-11-27T00:00:00+00:00",
+        "assets": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "manual__2026-11-27T00:00:00+00:00",
+                "execution_timestamp": "2026-11-27T00:00:00+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "manual__2026-11-27T00:00:00+00:00",
+                "execution_timestamp": "2026-11-27T00:00:00+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "manual__2026-11-24T00:00:00+00:00",
+        "assets": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "manual__2026-11-24T00:00:00+00:00",
+                "execution_timestamp": "2026-11-24T00:00:00+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "manual__2026-11-24T00:00:00+00:00",
+                "execution_timestamp": "2026-11-24T00:00:00+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "stage12_normal__8062476bd8be42f2a6a6d1bbff982daf",
+        "assets": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "stage12_normal__8062476bd8be42f2a6a6d1bbff982daf",
+                "execution_timestamp": "2026-11-26T13:48:37.427455+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "stage12_normal__8062476bd8be42f2a6a6d1bbff982daf",
+                "execution_timestamp": "2026-11-26T13:48:37.427455+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "periodic_normal__9c656e9ea00b4669a80c238fe4b9dc58",
+        "assets": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "periodic_normal__9c656e9ea00b4669a80c238fe4b9dc58",
+                "execution_timestamp": "2026-11-26T14:16:33.768491+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "periodic_normal__9c656e9ea00b4669a80c238fe4b9dc58",
+                "execution_timestamp": "2026-11-26T14:16:33.768491+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "batch1_pipeline__a977c6accfcf4f59b3e492a81b49b5b5",
+        "assets": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "batch1_pipeline__a977c6accfcf4f59b3e492a81b49b5b5",
+                "execution_timestamp": "2026-11-26T14:36:33.860035+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "batch1_pipeline__a977c6accfcf4f59b3e492a81b49b5b5",
+                "execution_timestamp": "2026-11-26T14:36:33.860035+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "batch1_outage_verification",
+        "discovery_type": "runtime",
+        "dag_run_id": "batch1_outage_live_20261126",
+        "assets": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "batch1_outage_verification",
+                "source_task": "verify_iris",
+                "dag_run_id": "batch1_outage_live_20261126",
+                "execution_timestamp": "2026-11-26T15:16:16+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "batch2_stage7_live_20261126",
+        "assets": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "batch2_stage7_live_20261126",
+                "execution_timestamp": "2026-11-26T15:38:01+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "batch2_stage7_live_20261126",
+                "execution_timestamp": "2026-11-26T15:38:01+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "batch2_stage7_verification",
+        "discovery_type": "runtime",
+        "dag_run_id": "batch2_stage7_second_20261126",
+        "assets": [
+            {
+                "asset_name": "batch2_stage7_iris_copy.csv",
+                "asset_path": "data/output/batch2_stage7_iris_copy.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_stage7_verification",
+                "source_task": "copy_iris",
+                "dag_run_id": "batch2_stage7_second_20261126",
+                "execution_timestamp": "2026-11-26T15:39:14+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "batch2_stage8_live_20261126",
+        "assets": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "batch2_stage8_live_20261126",
+                "execution_timestamp": "2026-11-26T15:44:29+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "batch2_stage8_live_20261126",
+                "execution_timestamp": "2026-11-26T15:44:29+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "batch2_stage9_source",
+        "discovery_type": "runtime",
+        "dag_run_id": "batch2_stage9_success_20261126",
+        "assets": [
+            {
+                "asset_name": "batch2_stage9_asset_1.csv",
+                "asset_path": "data/output/batch2_stage9_asset_1.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_stage9_source",
+                "source_task": "asset_1",
+                "dag_run_id": "batch2_stage9_success_20261126",
+                "execution_timestamp": "2026-11-26T15:49:01+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "batch2_stage9_asset_2.csv",
+                "asset_path": "data/output/batch2_stage9_asset_2.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_stage9_source",
+                "source_task": "asset_2",
+                "dag_run_id": "batch2_stage9_success_20261126",
+                "execution_timestamp": "2026-11-26T15:49:01+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "batch2_stage9_source",
+        "discovery_type": "runtime",
+        "dag_run_id": "batch2_stage9_failure_20261126",
+        "assets": [
+            {
+                "asset_name": "batch2_stage9_asset_1.csv",
+                "asset_path": "data/output/batch2_stage9_asset_1.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_stage9_source",
+                "source_task": "asset_1",
+                "dag_run_id": "batch2_stage9_failure_20261126",
+                "execution_timestamp": "2026-11-26T15:49:11+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "batch2_stage9_asset_2.csv",
+                "asset_path": "data/output/batch2_stage9_asset_2.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_stage9_source",
+                "source_task": "asset_2",
+                "dag_run_id": "batch2_stage9_failure_20261126",
+                "execution_timestamp": "2026-11-26T15:49:11+00:00",
+                "runtime_status": "failed",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "batch2_stage11_live_20261126",
+        "assets": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "batch2_stage11_live_20261126",
+                "execution_timestamp": "2026-11-26T16:12:19+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "batch2_stage11_live_20261126",
+                "execution_timestamp": "2026-11-26T16:12:19+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "batch2_stage11_recovery_source",
+        "discovery_type": "runtime",
+        "dag_run_id": "batch2_stage11_recovery_20261126",
+        "assets": [
+            {
+                "asset_name": "batch2_stage11_recovery_iris.csv",
+                "asset_path": "data/output/batch2_stage11_recovery_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_stage11_recovery_source",
+                "source_task": "produce",
+                "dag_run_id": "batch2_stage11_recovery_20261126",
+                "execution_timestamp": "2026-11-26T16:16:50+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "batch2_stage11_concurrent_source",
+        "discovery_type": "runtime",
+        "dag_run_id": "batch2_stage11_concurrent_20261126",
+        "assets": [
+            {
+                "asset_name": "batch2_stage11_concurrent_a.csv",
+                "asset_path": "data/output/batch2_stage11_concurrent_a.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_stage11_concurrent_source",
+                "source_task": "produce",
+                "dag_run_id": "batch2_stage11_concurrent_20261126",
+                "execution_timestamp": "2026-11-26T16:19:23+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "batch2_stage11_concurrent_b.csv",
+                "asset_path": "data/output/batch2_stage11_concurrent_b.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_stage11_concurrent_source",
+                "source_task": "produce",
+                "dag_run_id": "batch2_stage11_concurrent_20261126",
+                "execution_timestamp": "2026-11-26T16:19:23+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "batch2_stage11_concurrent_source",
+        "discovery_type": "runtime",
+        "dag_run_id": "batch2_stage11_concurrent_retry_20261126",
+        "assets": [
+            {
+                "asset_name": "batch2_stage11_concurrent_a.csv",
+                "asset_path": "data/output/batch2_stage11_concurrent_a.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_stage11_concurrent_source",
+                "source_task": "produce",
+                "dag_run_id": "batch2_stage11_concurrent_retry_20261126",
+                "execution_timestamp": "2026-11-26T16:20:35+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "batch2_stage11_concurrent_b.csv",
+                "asset_path": "data/output/batch2_stage11_concurrent_b.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_stage11_concurrent_source",
+                "source_task": "produce",
+                "dag_run_id": "batch2_stage11_concurrent_retry_20261126",
+                "execution_timestamp": "2026-11-26T16:20:35+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "batch2_stage11_repair_source",
+        "discovery_type": "runtime",
+        "dag_run_id": "batch2_stage11_repair_20261126",
+        "assets": [
+            {
+                "asset_name": "batch2_stage11_repair_iris.csv",
+                "asset_path": "data/output/batch2_stage11_repair_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_stage11_repair_source",
+                "source_task": "produce",
+                "dag_run_id": "batch2_stage11_repair_20261126",
+                "execution_timestamp": "2026-11-26T16:21:24+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "batch2_stage11_retry_source",
+        "discovery_type": "runtime",
+        "dag_run_id": "batch2_stage11_retry_20261126",
+        "assets": [
+            {
+                "asset_name": "batch2_stage11_retry_iris.csv",
+                "asset_path": "data/output/batch2_stage11_retry_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_stage11_retry_source",
+                "source_task": "produce",
+                "dag_run_id": "batch2_stage11_retry_20261126",
+                "execution_timestamp": "2026-11-26T16:23:00+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "batch2_stage11_failed_source",
+        "discovery_type": "runtime",
+        "dag_run_id": "batch2_stage11_failed_20261126",
+        "assets": [
+            {
+                "asset_name": "batch2_stage11_failed_state_iris.csv",
+                "asset_path": "data/output/batch2_stage11_failed_state_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_stage11_failed_source",
+                "source_task": "produce",
+                "dag_run_id": "batch2_stage11_failed_20261126",
+                "execution_timestamp": "2026-11-26T16:27:35+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "batch2_stage11_final_20261126",
+        "assets": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "batch2_stage11_final_20261126",
+                "execution_timestamp": "2026-11-26T16:35:45+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "batch2_stage11_final_20261126",
+                "execution_timestamp": "2026-11-26T16:35:45+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "batch2_followup_legacy_source",
+        "discovery_type": "runtime",
+        "dag_run_id": "batch2_followup_legacy_source_run",
+        "assets": [
+            {
+                "asset_name": "batch2_followup_legacy.csv",
+                "asset_path": "data/output/batch2_followup_legacy.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_followup_legacy_source",
+                "source_task": "produce",
+                "dag_run_id": "batch2_followup_legacy_source_run",
+                "execution_timestamp": "2026-11-26T16:45:01+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "batch2_followup_group_source",
+        "discovery_type": "runtime",
+        "dag_run_id": "batch2_followup_group_source_run",
+        "assets": [
+            {
+                "asset_name": "batch2_followup_group_a.csv",
+                "asset_path": "data/output/batch2_followup_group_a.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_followup_group_source",
+                "source_task": "first",
+                "dag_run_id": "batch2_followup_group_source_run",
+                "execution_timestamp": "2026-11-26T16:45:06+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "batch2_followup_group_b.csv",
+                "asset_path": "data/output/batch2_followup_group_b.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_followup_group_source",
+                "source_task": "second",
+                "dag_run_id": "batch2_followup_group_source_run",
+                "execution_timestamp": "2026-11-26T16:45:06+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "batch2_followup_recovery_source",
+        "discovery_type": "runtime",
+        "dag_run_id": "batch2_followup_recovery_source_run",
+        "assets": [
+            {
+                "asset_name": "batch2_followup_recovery.csv",
+                "asset_path": "data/output/batch2_followup_recovery.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_followup_recovery_source",
+                "source_task": "produce",
+                "dag_run_id": "batch2_followup_recovery_source_run",
+                "execution_timestamp": "2026-11-26T16:45:10+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "batch2_followup_concurrent_source",
+        "discovery_type": "runtime",
+        "dag_run_id": "batch2_followup_concurrent_source_run",
+        "assets": [
+            {
+                "asset_name": "batch2_followup_concurrent_a.csv",
+                "asset_path": "data/output/batch2_followup_concurrent_a.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_followup_concurrent_source",
+                "source_task": "produce",
+                "dag_run_id": "batch2_followup_concurrent_source_run",
+                "execution_timestamp": "2026-11-26T16:46:24+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "batch2_followup_concurrent_b.csv",
+                "asset_path": "data/output/batch2_followup_concurrent_b.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_followup_concurrent_source",
+                "source_task": "produce",
+                "dag_run_id": "batch2_followup_concurrent_source_run",
+                "execution_timestamp": "2026-11-26T16:46:24+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "batch2_followup_iris_safety_20261126",
+        "assets": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "batch2_followup_iris_safety_20261126",
+                "execution_timestamp": "2026-11-26T16:50:49+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "batch2_followup_iris_safety_20261126",
+                "execution_timestamp": "2026-11-26T16:50:49+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "batch2_followup_group_source",
+        "discovery_type": "runtime",
+        "dag_run_id": "batch2_followup_group_failed_run",
+        "assets": [
+            {
+                "asset_name": "batch2_followup_group_a.csv",
+                "asset_path": "data/output/batch2_followup_group_a.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_followup_group_source",
+                "source_task": "first",
+                "dag_run_id": "batch2_followup_group_failed_run",
+                "execution_timestamp": "2026-11-26T16:51:57+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "batch2_followup_group_b.csv",
+                "asset_path": "data/output/batch2_followup_group_b.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_followup_group_source",
+                "source_task": "second",
+                "dag_run_id": "batch2_followup_group_failed_run",
+                "execution_timestamp": "2026-11-26T16:51:57+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "stage11_disposition_iris_8c891c78f0",
+        "assets": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "stage11_disposition_iris_8c891c78f0",
+                "execution_timestamp": "2026-11-26T17:03:27.788868+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "stage11_disposition_iris_8c891c78f0",
+                "execution_timestamp": "2026-11-26T17:03:27.788868+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "stage11_concurrency_source_9bed62ca8e",
+        "assets": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "stage11_concurrency_source_9bed62ca8e",
+                "execution_timestamp": "2026-11-26T17:09:26.448803+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "stage11_concurrency_source_9bed62ca8e",
+                "execution_timestamp": "2026-11-26T17:09:26.448803+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "stage11_restart_iris_9becbb33e2",
+        "assets": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "stage11_restart_iris_9becbb33e2",
+                "execution_timestamp": "2026-11-26T17:12:33.818101+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "stage11_restart_iris_9becbb33e2",
+                "execution_timestamp": "2026-11-26T17:12:33.818101+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "dynamic_asset_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "scheduled__2026-11-26T00:00:00+00:00",
+        "assets": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "scheduled__2026-11-26T00:00:00+00:00",
+                "execution_timestamp": "2026-11-26T00:00:00+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "scheduled__2026-11-26T00:00:00+00:00",
+                "execution_timestamp": "2026-11-26T00:00:00+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "wine_quality_demo_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "wine_demo_screenshots_01",
+        "assets": [
+            {
+                "asset_name": "winequality-red.csv",
+                "asset_path": "data/input/winequality-red.csv",
+                "asset_type": "csv",
+                "source_dag": "wine_quality_demo_pipeline",
+                "source_task": "verify_input_dataset",
+                "dag_run_id": "wine_demo_screenshots_01",
+                "execution_timestamp": "2026-11-27T16:48:47+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "processed_winequality_red.csv",
+                "asset_path": "data/output/processed_winequality_red.csv",
+                "asset_type": "csv",
+                "source_dag": "wine_quality_demo_pipeline",
+                "source_task": "process_dataset",
+                "dag_run_id": "wine_demo_screenshots_01",
+                "execution_timestamp": "2026-11-27T16:48:47+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
+    },
+    {
+        "dag_id": "wine_quality_pipeline",
+        "discovery_type": "runtime",
+        "dag_run_id": "wine_quality_screens_01",
+        "assets": [
+            {
+                "asset_name": "winequality_red.csv",
+                "asset_path": "data/input/winequality_red.csv",
+                "asset_type": "csv",
+                "source_dag": "wine_quality_pipeline",
+                "source_task": "generate_data",
+                "dag_run_id": "wine_quality_screens_01",
+                "execution_timestamp": "2026-11-27T17:14:41+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            },
+            {
+                "asset_name": "wine_quality_scored.csv",
+                "asset_path": "data/output/wine_quality_scored.csv",
+                "asset_type": "csv",
+                "source_dag": "wine_quality_pipeline",
+                "source_task": "process_data",
+                "dag_run_id": "wine_quality_screens_01",
+                "execution_timestamp": "2026-11-27T17:14:41+00:00",
+                "runtime_status": "produced",
+                "discovery_type": "runtime"
+            }
+        ]
     }
 ]

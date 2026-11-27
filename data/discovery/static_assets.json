@@ -3,22 +3,115 @@
     "discovery_type": "static",
     "assets": [
         {
-            "asset_name": "customer_data.csv",
-            "asset_path": "data/input/customer_data.csv",
+            "asset_name": "iris.csv",
+            "asset_path": "data/input/iris.csv",
             "asset_type": "csv",
             "source_dag": "dynamic_asset_demo_pipeline",
             "source_task": "generate_data",
             "discovery_type": "static",
-            "discovery_timestamp": "2026-08-18T02:50:50.175407Z"
+            "discovery_timestamp": "2026-11-26T14:19:17.214113Z"
         },
         {
-            "asset_name": "processed_customer_data.csv",
-            "asset_path": "data/output/processed_customer_data.csv",
+            "asset_name": "processed_iris.csv",
+            "asset_path": "data/output/processed_iris.csv",
             "asset_type": "csv",
             "source_dag": "dynamic_asset_demo_pipeline",
             "source_task": "process_data",
             "discovery_type": "static",
-            "discovery_timestamp": "2026-08-18T02:50:50.175407Z"
+            "discovery_timestamp": "2026-11-26T14:19:17.214113Z"
         }
-    ]
+    ],
+    "dags": {
+        "dynamic_asset_demo_pipeline": [
+            {
+                "asset_name": "iris.csv",
+                "asset_path": "data/input/iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "generate_data",
+                "discovery_type": "static",
+                "discovery_timestamp": "2026-11-26T14:19:17.214113Z"
+            },
+            {
+                "asset_name": "processed_iris.csv",
+                "asset_path": "data/output/processed_iris.csv",
+                "asset_type": "csv",
+                "source_dag": "dynamic_asset_demo_pipeline",
+                "source_task": "process_data",
+                "discovery_type": "static",
+                "discovery_timestamp": "2026-11-26T14:19:17.214113Z"
+            }
+        ],
+        "batch2_stage7_verification": [
+            {
+                "asset_name": "batch2_stage7_iris_copy.csv",
+                "asset_path": "data/output/batch2_stage7_iris_copy.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_stage7_verification",
+                "source_task": "copy_iris",
+                "discovery_type": "static",
+                "discovery_timestamp": "2026-11-26T15:39:10.737033Z"
+            }
+        ],
+        "batch2_stage9_source": [
+            {
+                "asset_name": "batch2_stage9_asset_1.csv",
+                "asset_path": "data/output/batch2_stage9_asset_1.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_stage9_source",
+                "source_task": "asset_1",
+                "discovery_type": "static",
+                "discovery_timestamp": "2026-11-26T15:48:58.180683Z"
+            },
+            {
+                "asset_name": "batch2_stage9_asset_2.csv",
+                "asset_path": "data/output/batch2_stage9_asset_2.csv",
+                "asset_type": "csv",
+                "source_dag": "batch2_stage9_source",
+                "source_task": "asset_2",
+                "discovery_type": "static",
+                "discovery_timestamp": "2026-11-26T15:48:58.180683Z"
+            }
+        ],
+        "wine_quality_demo_pipeline": [
+            {
+                "asset_name": "processed_winequality_red.csv",
+                "asset_path": "data/output/processed_winequality_red.csv",
+                "asset_type": "csv",
+                "source_dag": "wine_quality_demo_pipeline",
+                "source_task": "process_dataset",
+                "discovery_type": "static",
+                "discovery_timestamp": "2026-11-27T16:48:30.176564Z"
+            },
+            {
+                "asset_name": "winequality-red.csv",
+                "asset_path": "data/input/winequality-red.csv",
+                "asset_type": "csv",
+                "source_dag": "wine_quality_demo_pipeline",
+                "source_task": "verify_input_dataset",
+                "discovery_type": "static",
+                "discovery_timestamp": "2026-11-27T16:48:30.176564Z"
+            }
+        ],
+        "wine_quality_pipeline": [
+            {
+                "asset_name": "winequality_red.csv",
+                "asset_path": "data/input/winequality_red.csv",
+                "asset_type": "csv",
+                "source_dag": "wine_quality_pipeline",
+                "source_task": "generate_data",
+                "discovery_type": "static",
+                "discovery_timestamp": "2026-11-27T17:13:27.211112Z"
+            },
+            {
+                "asset_name": "wine_quality_scored.csv",
+                "asset_path": "data/output/wine_quality_scored.csv",
+                "asset_type": "csv",
+                "source_dag": "wine_quality_pipeline",
+                "source_task": "process_data",
+                "discovery_type": "static",
+                "discovery_timestamp": "2026-11-27T17:13:27.211112Z"
+            }
+        ]
+    }
 }

@@ -1,22 +1,156 @@
 version: '3.8'
 
 services:
+  postgres:
+    image: postgres:13
+    restart: unless-stopped
+    environment:
+      - POSTGRES_DB=asset_registry
+      - POSTGRES_USER=asset_admin
+      - POSTGRES_PASSWORD=${REGISTRY_DB_PASSWORD:?Set REGISTRY_DB_PASSWORD in .env}
+    ports:
+      - "127.0.0.1:5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U asset_admin -d asset_registry"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  registry-init:
+    image: apache/airflow:2.7.2-python3.10
+    entrypoint: ["python", "-c"]
+    command: ["from asset_registry.database import init_db; init_db()"]
+    environment:
+      - PYTHONPATH=/opt/airflow/dags
+      - ASSET_REGISTRY_DB_HOST=postgres
+      - ASSET_REGISTRY_DB_PORT=5432
+      - ASSET_REGISTRY_DB_NAME=asset_registry
+      - ASSET_REGISTRY_DB_USER=asset_admin
+      - ASSET_REGISTRY_DB_PASSWORD=${REGISTRY_DB_PASSWORD:?Set REGISTRY_DB_PASSWORD in .env}
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+
+  airflow-metadata-init:
+    image: apache/airflow:2.7.2-python3.10
+    user: "0:0"
+    entrypoint: ["/bin/bash", "-c"]
+    command:
+      - "chown 50000:0 /opt/airflow/metadata && chmod 770 /opt/airflow/metadata"
+    volumes:
+      - airflow_metadata:/opt/airflow/metadata
+
   airflow:
     image: apache/airflow:2.7.2-python3.10
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8080/health', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 90s
     environment:
       - AIRFLOW__CORE__LOAD_EXAMPLES=False
       - AIRFLOW__CORE__EXECUTOR=SequentialExecutor
-      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=sqlite:////opt/airflow/airflow.db
+      - ASSET_RECONCILIATION_INTERVAL_MINUTES=${ASSET_RECONCILIATION_INTERVAL_MINUTES:-15}
+      - ASSET_RECONCILIATION_REQUEST_INTERVAL_MINUTES=${ASSET_RECONCILIATION_REQUEST_INTERVAL_MINUTES:-1}
+      - ASSET_RUNTIME_REPLAY_INTERVAL_MINUTES=${ASSET_RUNTIME_REPLAY_INTERVAL_MINUTES:-1}
+      - ASSET_MONITOR_INTERVAL_MINUTES=${ASSET_MONITOR_INTERVAL_MINUTES:-5}
+      - ASSET_MONITOR_PROGRESS_MINUTES=${ASSET_MONITOR_PROGRESS_MINUTES:-45}
+      - ASSET_MONITOR_STALE_MINUTES=${ASSET_MONITOR_STALE_MINUTES:-15}
+      - ASSET_MONITOR_REPLAY_ATTEMPTS=${ASSET_MONITOR_REPLAY_ATTEMPTS:-3}
+      - ASSET_MONITOR_OUTBOX_STALE_MINUTES=${ASSET_MONITOR_OUTBOX_STALE_MINUTES:-15}
+      - AIRFLOW__API__AUTH_BACKENDS=airflow.api.auth.backend.basic_auth,airflow.api.auth.backend.session
+      - AIRFLOW_CONFIG=/opt/airflow/metadata/airflow.cfg
+      - AIRFLOW__DATABASE__SQL_ALCHEMY_CONN=sqlite:////opt/airflow/metadata/airflow.db
       - AIRFLOW_WWW_USER_USERNAME=admin
-      - AIRFLOW_WWW_USER_PASSWORD=admin
       - AIRFLOW_WWW_USER_FIRSTNAME=Admin
       - AIRFLOW_WWW_USER_LASTNAME=User
       - AIRFLOW_WWW_USER_EMAIL=admin@example.com
       - AIRFLOW_WWW_USER_ROLE=Admin
+      # Asset Registry Database Configuration
+      - ASSET_REGISTRY_DB_HOST=postgres
+      - ASSET_REGISTRY_DB_PORT=5432
+      - ASSET_REGISTRY_DB_NAME=asset_registry
+      - ASSET_REGISTRY_DB_USER=asset_admin
+      - ASSET_REGISTRY_DB_PASSWORD=${REGISTRY_DB_PASSWORD:?Set REGISTRY_DB_PASSWORD in .env}
     ports:
-      - "8085:8080"
+      - "127.0.0.1:8085:8080"
     volumes:
+      - airflow_metadata:/opt/airflow/metadata
       - ./airflow/dags:/opt/airflow/dags
       - ./airflow/logs:/opt/airflow/logs
       - ./data:/opt/airflow/data
     command: standalone
+    depends_on:
+      postgres:
+        condition: service_healthy
+      registry-init:
+        condition: service_completed_successfully
+      airflow-metadata-init:
+        condition: service_completed_successfully
+
+  api:
+    build:
+      context: .
+      dockerfile: airflow/Dockerfile.api
+    entrypoint: []
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://localhost:8000/openapi.json', timeout=5)"]
+      interval: 15s
+      timeout: 10s
+      retries: 5
+      start_period: 60s
+    command: ["uvicorn", "asset_registry.api:app", "--host", "0.0.0.0", "--port", "8000"]
+    environment:
+      - PYTHONPATH=/opt/airflow/dags
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - ASSET_REGISTRY_DB_HOST=postgres
+      - ASSET_REGISTRY_DB_PORT=5432
+      - ASSET_REGISTRY_DB_NAME=asset_registry
+      - ASSET_REGISTRY_DB_USER=asset_admin
+      - ASSET_REGISTRY_DB_PASSWORD=${REGISTRY_DB_PASSWORD:?Set REGISTRY_DB_PASSWORD in .env}
+      - AIRFLOW_API_URL=http://airflow:8080
+      - ASSET_DISCOVERY_DIR=/opt/airflow/data/discovery
+      - ASSET_MONITOR_MAX_AGE_MINUTES=${ASSET_MONITOR_MAX_AGE_MINUTES:-15}
+    ports:
+      - "127.0.0.1:8000:8000"
+    volumes:
+      - ./airflow/dags:/opt/airflow/dags:ro
+      - ./data/discovery:/opt/airflow/data/discovery:ro
+    depends_on:
+      postgres:
+        condition: service_healthy
+      registry-init:
+        condition: service_completed_successfully
+
+  dashboard:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    restart: unless-stopped
+    environment:
+      - REGISTRY_API_URL=http://api:8000
+      - PORT=3000
+      # Local Compose is bound to loopback; set COOKIE_SECURE=true behind HTTPS in production.
+      - COOKIE_SECURE=false
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/bff/health').then(r=>{if(!r.ok)process.exit(1)}).catch(()=>process.exit(1))"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+      start_period: 15s
+    depends_on:
+      api:
+        condition: service_healthy
+
+volumes:
+  postgres_data:
+  airflow_metadata:
